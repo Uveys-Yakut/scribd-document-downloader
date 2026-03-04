@@ -1,0 +1,38 @@
+{
+  "manifest_version": 3,
+  "name": "Scribd Document Downloader",
+  "description": "Automatically detect document pages on Scribd and generate a downloadable PDF with one click. Simple, fast, and efficient.",
+  "version": "1.0.0",
+  "permissions": [
+    "tabs",
+    "storage",
+    "windows",
+    "downloads",
+    "activeTab",
+    "scripting"
+  ],
+  "host_permissions": ["<all_urls>"],
+  "background": {
+    "service_worker": "src/background/service-worker.js"
+  },
+  "icons": {
+      "32": "assets/icon/icon_32x32.png",
+      "48": "assets/icon/icon_48x48.png",
+      "128": "assets/icon/icon_128x128.png"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": [
+          "src/content/inject.js",
+          "src/content/jspdf.umd.min.js"
+      ],
+      "matches": ["https://*.scribd.com/*"]
+    }
+  ],
+  "content_scripts": [
+    {
+      "matches": ["https://*.scribd.com/document/*"],
+      "js": ["src/content/content.js"]
+    }
+  ]
+}
